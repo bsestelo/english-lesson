@@ -603,6 +603,283 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
   #checkHint:not([hidden]) + .actions {margin-top:7px}
   .nav {margin-top:15px}
 }
+/* Leave room for the mobile browser's controls, even when the page first opens. */
+.wrap {--unit-height:1vh}
+@supports (height:1svh) {
+  .wrap {--unit-height:1svh}
+}
+/* Keep both home choices visible and easy to tap. */
+#homeScreen {margin-top:clamp(0px,calc((100svh - 785px)*.32),88px)}
+.home {padding-block:18px 22px}
+.home .hero {width:clamp(165px,calc(var(--unit-height)*24),220px);margin-bottom:4px}
+.home .subtitle {margin:4px 0 19px}
+.home .lengths {max-width:440px}
+.home .lengths legend {margin-bottom:10px}
+.modes {margin-bottom:18px}
+.mode-icon {width:66px;height:43px}
+.home .modes .option {gap:4px;padding-block:12px;min-height:102px}
+.home .modes strong {font-size:clamp(15px,4.3vw,19px);letter-spacing:-.03em}
+.home .lengths:not(.modes) .option {display:grid;grid-template-columns:auto auto;gap:2px 9px;align-content:center;justify-content:center;padding:12px 13px 12px 3px}
+.lengths:not(.modes) .option .badge {grid-row:1/3;font-size:26px}
+.lengths:not(.modes) .option strong {font-size:clamp(17px,4.6vw,21px);text-align:left}
+.lengths:not(.modes) .option .hint {font-size:13px;text-align:left}
+.home .lengths:not(.modes) .option::before,.home .lengths:not(.modes) .option::after {display:none}
+.home .start-btn {max-width:440px}
+@media(max-height:740px){
+  .home {padding-block:13px 18px}
+  .home .hero {width:clamp(126px,calc(var(--unit-height)*21),155px)}
+  .home .subtitle {margin:3px auto 14px}
+  .home .modes .option {padding-block:8px;min-height:92px}
+  .home .lengths legend {font-size:17px;margin-bottom:8px}
+  .modes {margin-bottom:14px}
+  .home .start-btn {min-height:52px;margin-top:15px}
+}
+@media(max-width:395px) {
+  .home.card {padding-inline:11px}
+  .home .lengths:not(.modes) .option {gap:2px 6px;padding-inline:3px}
+  .home .lengths:not(.modes) .badge {font-size:22px}
+  .home .modes .hint {font-size:13px}
+}
+@media(max-height:620px){
+  .home .hero {width:110px}
+  .home .subtitle {margin-bottom:10px}
+  .home .modes .option {min-height:78px;gap:2px}
+  .mode-icon {height:32px;width:50px}
+  .home .lengths:not(.modes) .option {padding-block:8px}
+  .home .lengths legend {font-size:16px;margin-bottom:6px}
+  .home .start-btn {min-height:48px;margin-top:12px}
+  .modes {margin-bottom:10px}
+  .home {padding-block:9px 15px}
+}
+@media(max-width:350px) {
+  .home .modes strong {font-size:14px}
+  .home .option::before {right:6px;top:6px;width:13px;height:13px}
+  .home .option::after {right:12px;top:8px}
+  .home .lengths:not(.modes) .hint {font-size:12px}
+  .home .modes .hint {font-size:12px}
+}
+@media (min-width:560px) and (orientation:landscape) and (max-height:582px) {
+  .wrap {max-width:858px;padding:8px 12px}
+  .home.card {
+    display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);
+    grid-template-rows:auto auto auto auto;column-gap:16px;
+    grid-template-areas:"mascot mode" "title mode" "sub size" "start size";
+    align-items:center;padding:14px 16px 16px;
+  }
+  .home .hero {grid-area:mascot;align-self:end;width:clamp(110px,calc(var(--unit-height)*33),183px);margin-bottom:6px}
+  .home h1 {grid-area:title;font-size:clamp(19px,3.5vw,30px)}
+  .home .subtitle {grid-area:sub;font-size:clamp(13px,2.25vw,16px);margin:3px 0 0}
+  .home .lengths {grid-area:size;width:100%;align-self:start}
+  .home .modes {grid-area:mode;align-self:end;margin-bottom:12px}
+  .home .modes strong {font-size:clamp(14px,2.5vw,18px)}
+  .home .lengths .hint {font-size:13px}
+  .home .lengths:not(.modes) .option {padding-inline:3px;gap:3px}
+  .home .lengths:not(.modes) .option strong {font-size:17px}
+  .home .lengths:not(.modes) .option .badge {font-size:22px}
+  .home .choices {gap:9px}
+  .home .start-btn {grid-area:start;align-self:start;justify-self:center;padding:8px 3px;max-width:236px;font-size:18px}
+  #parentGuide {margin-top:10px}
+  #parentGuideHeading {padding:11px 16px;min-height:44px}
+}
+@media (min-width:560px) and (orientation:landscape) and (min-height:360px) and (max-height:582px) {
+  .home .modes .option {padding-block:12px}
+  .home .lengths:not(.modes) .option {padding-block:12px}
+  .home .mode-icon {height:42px;width:65px}
+}
+@media (max-width:605px) and (orientation:landscape) and (max-height:582px) {
+  .home .lengths .option .hint {font-size:12px}
+  .home .lengths:not(.modes) .option .badge {font-size:19px}
+}
+/* Children Mode uses button controls only. The size of the board scales with
+   available height so its answer, audio and navigation stay together. */
+.round-top,.clue-area {display:contents}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap.tile-lesson {max-width:566px;padding:10px}
+.children {
+  --key-size:clamp(52px,calc(var(--unit-height)*8.4),79px);
+  --key-gap:clamp(10px,calc(var(--unit-height)*1.7),16px);
+  --box:clamp(52px,calc(var(--unit-height)*8.5),73px);
+  --board-width:clamp(248px,calc(var(--unit-height)*45),358px);
+
+}
+.children h1 {display:none}
+.children .lesson-card {padding:14px clamp(12px,4vw,25px) 16px}
+.children .round-top {display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:430px;margin:0 auto 9px}
+.children .lesson-label {margin:0;letter-spacing:.055em;font-weight:800;color:#425774;font-size:13px;white-space:nowrap}
+.children .progress {min-width:0;flex:1;justify-content:flex-end;gap:4px;margin:0;max-width:235px}
+.children .pip {min-width:0;height:7px;max-width:36px}
+.children .picture {font-size:clamp(83px,calc(var(--unit-height)*14.6),146px);margin:0 auto 11px}
+.children .prompt {display:none}
+.children .audio-row {margin:0 auto 16px;gap:9px;max-width:430px}
+.children .audio-row button {min-height:46px}
+.children #writing {max-width:430px;margin-inline:auto}
+.children #notice {margin:4px auto 8px}
+.answer-row {display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+#slots {display:flex;gap:clamp(5px,1.7vw,10px)}
+.answer-slot,.edit-key,.tile-key {
+  padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;-webkit-appearance:none;appearance:none;
+}
+.answer-slot {
+  height:var(--box);width:var(--box);min-height:44px;
+  border:2px solid #edac36;background:#fff1c8;
+  color:#443316;box-shadow:0 3px 0 #e6ac47;
+  border-radius:14px;font:bold calc(var(--box)*.60)/1 Arial,sans-serif;
+}
+.answer-slot:disabled {border:2px dashed #acbdd6;opacity:1;background:#f7f9fd;color:#859abb;cursor:default;box-shadow:none}
+.answer-slot.open {border:2.5px solid #5276dc;background:#eef4ff}
+.answer-slot.open::after {content:"";display:block;background:#6686e3;width:36%;height:4px;border-radius:5px;margin:44% auto 0}
+#writing[data-kind] .answer-slot {border-color:var(--edge);background:var(--tint);color:var(--text);box-shadow:0 3px 0 var(--edge)}
+.edit-key {display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;justify-self:center;
+  border-radius:12px;min-height:48px;width:100%;max-width:58px;font-size:13px;color:#3a5382;background:#f1f4fa}
+.edit-key svg {width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.edit-key:disabled {background:transparent;opacity:1;color:#8292aa;cursor:default}
+#tilePrompt {display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;
+  gap:7px;margin:13px auto 9px;line-height:1.18;color:#253d67}
+#tilePrompt svg {width:22px;height:22px}
+#tileGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:var(--board-width);margin:0 auto;
+  gap:var(--key-gap) clamp(10px,3vw,17px);padding:0 0 4px}
+.tile-key {
+  min-width:0;min-height:44px;height:var(--key-size);
+  font:800 clamp(30px,calc(var(--unit-height)*5),42px)/1 Arial,sans-serif;
+  color:#1b3978;background:linear-gradient(#f2f7ff,#dceaff);
+  border:2px solid #87aae9;border-bottom-color:#7095d7;border-radius:16px;
+  box-shadow:0 4px 0 #7296d4,0 6px 6px #244d8d19,inset 0 3px 0 white;
+  transition:box-shadow .09s,transform .09s;
+}
+.tile-key:enabled:active {transform:translateY(3px);background:#ccdeff;box-shadow:0 1px 0 #678fd2}
+.tile-key:disabled {opacity:1;cursor:default}
+.tile-key.used {box-shadow:inset 0 2px 0 #d4dfee;background:#f1f4fa;border-color:#dae3f2;color:#9eacc5}
+#tileGrid.full .tile-key:not(.used) {box-shadow:0 2px 0 #aec1e0;opacity:.68}
+.tile-key:focus-visible,.answer-slot:focus-visible,.edit-key:focus-visible {outline:3px solid #2b58ba;outline-offset:3px}
+.moving-letter {position:fixed;z-index:4;display:grid;place-items:center;pointer-events:none;
+  width:44px;height:44px;border-radius:12px;color:#233f80;background:#f8fbff;
+  border:2px solid #7e9bda;font:bold 28px/1 Arial,sans-serif;box-shadow:0 5px 10px #26478229}
+@media (hover:hover) {
+  .tile-key:enabled:hover {border-color:#426abd;background:#d9e9ff}
+  .edit-key:enabled:hover {background:#e0eaff}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #tileGrid.invite .tile-key {animation:welcomeTile .28s ease-out backwards;animation-delay:calc(var(--tile-i)*24ms)}
+}
+@keyframes welcomeTile {from {transform:translateY(6px);opacity:.68} to {transform:none;opacity:1}}
+.children #checkHint,.children #checkHint[hidden] {
+  display:flex!important;font-size:15px;line-height:1.2;min-height:19px;margin:7px auto 0;
+}
+.children #checkHint[hidden] {visibility:hidden}
+.children #writing[data-kind] #checkHint {display:none!important}
+.children .actions,.children #checkHint:not([hidden])+.actions {margin-top:6px}
+.children #doneBtn {max-width:var(--board-width);min-height:52px;border-radius:16px;font-size:21px;padding-block:8px}
+.children .nav {margin:15px auto 0;max-width:430px}
+.children .nav button {min-height:44px}
+.children #writing[data-kind] .message {margin:18px auto 0;line-height:1.4;padding:14px 10px}
+.children #writing[data-kind] .actions {margin-top:14px}
+.children #writing[data-kind] {min-height:calc(var(--box) + var(--key-size)*3 + var(--key-gap)*2 + 132px)}
+.children #writing[data-kind=exact] .message {margin-top:clamp(26px,calc(var(--unit-height)*6),64px);padding:25px 10px}
+.children #writing[data-kind=exact] .message strong {font-size:25px}
+.children #writing[data-kind=exact] .detail {font-size:19px}
+@media(max-width:419px) {
+  .children {--box:clamp(52px,min(16vw,calc(var(--unit-height)*8.5)),64px)}
+  .children .lesson-card {padding-inline:11px}
+  .children .answer-row {gap:4px}
+  .children .progress {gap:3px}
+}
+@media(max-width:359px) {
+  .wrap.tile-lesson {padding:6px}
+  .children {--box:49px}
+  .children .lesson-card {padding-inline:8px}
+  .children .answer-row {gap:2px}
+  .children .edit-key {font-size:12px}
+  .children .round-top {gap:9px}
+  .children .audio-row {gap:6px}
+}
+@media(max-height:700px) {
+  .wrap.tile-lesson {padding-block:6px}
+  .children .round-top {margin-bottom:5px}
+  .children .lesson-card {padding-block:10px 12px}
+  .children .picture {font-size:clamp(70px,calc(var(--unit-height)*13),90px);margin-bottom:8px}
+  .children .audio-row {margin-bottom:12px}
+  .children .audio-row button {min-height:44px}
+  .children #tilePrompt {margin:9px auto 6px;font-size:16px}
+  .children #tilePrompt svg {height:20px}
+  .children #checkHint,.children #checkHint[hidden] {font-size:14px;min-height:17px;margin-top:5px}
+  .children #doneBtn {min-height:48px;font-size:19px}
+  .children {--key-size:clamp(46px,calc(var(--unit-height)*8.4),56px);--key-gap:10px}
+  .children .nav {margin-top:12px}
+  .children #writing[data-kind] {min-height:calc(var(--box) + var(--key-size)*3 + var(--key-gap)*2 + 116px)}
+}
+@media(max-height:605px) and (max-width:559px), (max-height:605px) and (orientation:portrait) {
+  .wrap.tile-lesson {padding-block:4px}
+  #lessonScreen.children .lesson-card {padding-block:7px 10px}
+  .children .picture {font-size:clamp(58px,calc(var(--unit-height)*11.5),69px);margin-bottom:7px}
+  .children .audio-row {margin-bottom:9px}
+  .children #tilePrompt {margin:7px auto 5px}
+  .children {--box:48px;--key-size:clamp(44px,calc(var(--unit-height)*8.1),49px);--key-gap:9px}
+  .children #writing[data-kind] {min-height:calc(var(--box) + var(--key-size)*3 + var(--key-gap)*2 + 112px)}
+}
+@media (min-width:765px), (min-width:560px) and (orientation:landscape) and (max-height:675px) {
+  .wrap.tile-lesson {max-width:985px;padding:clamp(10px,2vw,23px)}
+  .children h1 {display:block;margin:6px auto 21px}
+  .children .lesson-card {
+    display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);
+    gap:18px 24px;align-items:center;padding:24px;
+    grid-template-areas:"round round" "clue writing" "nav nav";
+  }
+  .children .round-top {grid-area:round;max-width:none;width:100%;margin:0}
+  .children .progress {max-width:none;justify-content:flex-start}
+  .children .pip {max-width:none;flex:1}
+  .children .clue-area {display:flex;flex-direction:column;align-items:center;justify-content:center;grid-area:clue;align-self:stretch;border-radius:22px;background:#fff9ed;padding:18px 12px}
+  .children .picture {font-size:clamp(135px,21vw,220px);margin:0 auto}
+  .children .prompt {display:block;font-size:22px;margin:20px auto 16px}
+  .children .audio-row {max-width:253px;width:100%;grid-template-columns:1fr;gap:13px;margin-bottom:6px}
+  .children #writing {grid-area:writing;width:100%;align-self:start;padding-inline:4px}
+  .children .nav {grid-area:nav;width:100%;max-width:620px;margin:0 auto}
+  .children {--key-size:clamp(58px,calc(var(--unit-height)*8.5),80px);--key-gap:12px;--box:clamp(54px,7vw,74px)}
+  .children .answer-row {gap:3px}
+  .children #slots {gap:6px}
+}
+@media (min-width:560px) and (max-height:675px) and (orientation:landscape) {
+  .wrap.tile-lesson {padding:6px 9px}
+  .children h1 {display:none}
+  .children .lesson-card {grid-template-areas:"round writing" "clue writing" "nav writing";gap:9px 16px;padding:12px;grid-template-rows:auto 1fr auto}
+  .children .round-top {gap:9px}
+  .children .progress {gap:2px}
+  .children .picture {font-size:clamp(72px,calc(var(--unit-height)*29),166px);margin-bottom:8px}
+  .children .prompt {display:none}
+  .children .clue-area {padding:8px}
+  .children .audio-row {gap:8px;margin:2px 0 4px}
+  .children .audio-row button {font-size:15px;min-height:44px;padding-block:4px}
+  .children .nav {gap:6px}
+  .children .nav button {font-size:14px;padding-inline:4px}
+  .children #writing {align-self:center}
+  .children {--box:clamp(45px,min(calc(var(--unit-height)*13),9vw),58px);--key-size:clamp(44px,calc(var(--unit-height)*13.3),65px);--key-gap:9px;--board-width:clamp(230px,calc(var(--unit-height)*73),342px)}
+  .children .edit-key {font-size:12px;min-height:44px}
+  .children #slots {gap:4px}
+  .children .tile-key {font-size:clamp(27px,calc(var(--unit-height)*8.7),35px);border-radius:12px}
+  .children #tilePrompt {margin:8px auto 6px;font-size:15px}
+  .children #doneBtn {min-height:44px;font-size:18px;padding:5px}
+  .children #writing[data-kind] {min-height:calc(var(--box) + var(--key-size)*3 + var(--key-gap)*2 + 112px)}
+  .children #writing[data-kind] .message {margin-top:12px;padding:9px;font-size:15px}
+  .children .message .detail {font-size:15px}
+  .children .actions button,.children #revealBtn {padding-inline:8px;font-size:14px}
+  .children .reveal {margin-top:6px;padding:6px;gap:8px;font-size:13px}
+  .children .reveal strong {font-size:24px}
+}
+@media (min-width:560px) and (max-height:360px) and (orientation:landscape) {
+  .wrap {padding-block:5px}
+  .home.card {padding-block:8px 10px}
+  .home .modes {margin-bottom:9px}
+  .wrap.tile-lesson {padding:3px 6px}
+  .children .lesson-card {gap:5px 10px;padding:6px 9px 9px;border-radius:17px}
+  .children .nav {grid-template-columns:1fr auto 1.27fr}
+  .children .nav button {font-size:13px;min-height:44px}
+  .children .counter {font-size:14px;min-width:40px}
+  .children #tilePrompt {margin:5px auto 4px}
+  .children #tilePrompt svg {height:16px}
+  .children #checkHint,.children #checkHint[hidden] {font-size:13px;margin-top:3px;min-height:16px}
+  .children #checkHint:not([hidden])+.actions,.children .actions {margin-top:3px}
+  .children #writing[data-kind] {min-height:288px}
+}
 </style>
 </head>
 <body>
@@ -645,6 +922,41 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
 
       <h1>Look <span>•</span> Listen <span>•</span> Write</h1>
       <p class="subtitle">99 three-letter English words</p>
+      <fieldset class="lengths modes">
+        <legend id="modeTitle">How do you want to play?</legend>
+        <div class="choices">
+          <label>
+            <input type="radio" name="mode" value="children" checked>
+            <span class="option">
+              <svg viewBox="0 0 76 48" class="mode-icon" aria-hidden="true">
+                <g stroke-linejoin="round" stroke-width="1.8">
+                  <g transform="rotate(-11 19 28)"><rect x="3" y="14" width="29" height="28" rx="6" fill="#ffe4a6" stroke="#b77421"/>
+                  <path d="M11 35l6-15 6 15m-10-5h8" stroke="#914710" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+                  <g transform="rotate(10 56 28)"><rect x="45" y="14" width="28" height="28" rx="6" fill="#d2e5ff" stroke="#477ad0"/>
+                  <path d="M64 22c-10-7-15 13-5 13 2 0 4-.6 5-2" stroke="#2851af" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+                  <rect x="24" y="3" width="29" height="29" rx="6" fill="#a2ebcb" stroke="#228767"/>
+                  <path d="M34 10h5c6 0 6 7 0 7h-5m0-7v15h6c6 0 6-8-1-8" fill="none" stroke="#14674a" stroke-width="3"/>
+                </g>
+              </svg>
+              <strong>Children Mode</strong>
+              <span class="hint">Tap the letters</span>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="keyboard">
+            <span class="option">
+              <svg viewBox="0 0 76 48" class="mode-icon" aria-hidden="true">
+                <rect x="5" y="9" width="66" height="33" rx="7" fill="#91a7dc" stroke="#3c5195" stroke-width="2"/>
+                <rect x="5" y="6" width="66" height="32" rx="7" fill="#dee7ff" stroke="#4863aa" stroke-width="2"/>
+                <path d="M14 15h48M14 22h48" stroke-dasharray="4 4.65" stroke-width="4" stroke-linecap="round" stroke="#4960a3"/>
+                <path d="M16 30h2m7 0h26m7 0h2" fill="none" stroke="#4960a3" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <strong>Keyboard Mode</strong>
+              <span class="hint">Type the letters</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
       <fieldset class="lengths">
         <legend>How many words?</legend>
         <div class="choices">
@@ -682,7 +994,10 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
 
         <div id="parentTextEnglish" class="parent-guide-text" lang="en">
           <p><strong>Playing together</strong></p>
-          <p>Choose <strong>6 words</strong> or <strong>12 words</strong>, then tap <strong>Start Lesson</strong>. Ask your child what she sees. Listen together and let her say the word.</p>
+          <p>Choose a mode, pick <strong>6 words</strong> or <strong>12 words</strong> and tap <strong>Start Lesson</strong>. Ask what the picture shows. Listen together and let your child say the word.</p>
+          <p><strong>Children Mode</strong> starts with nine letter tiles. Tap three in order. Each tap puts a letter in the next empty box. To change just one, tap that box and choose a new letter. <strong>Erase</strong> undoes the last selection. <strong>Clear</strong> empties all three boxes.</p>
+          <p>Each board mixes the three letters of the word, three alternatives and three random letters. Each spelling position has an alternative. For <strong>CAN</strong>, K, E and M give your child other sounds to try. Two letters sometimes share a sound, as in <strong>BEE</strong>, so some choices reflect the spelling of the whole word. Both E tiles can be used. The board stays in place while she tries again.</p>
+          <p><strong>Keyboard Mode</strong> lets her type any three letters. Tap a box to replace its letter.</p>
           <p>Tap <strong>Hear the word</strong> for normal speed or 🐢 <strong>Hear it slowly</strong> for the same voice about 25% slower. Repeat either as often as she likes.</p>
           <p>Let her try one letter in each box. Once all three boxes are full, the <strong>Let’s Check!</strong> button turns orange. Tap it to hear the feedback. She can change her letters before she taps.</p>
           <p><strong>What the sounds mean</strong></p>
@@ -694,13 +1009,16 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
           <p>Tap <strong>Show book spelling</strong> after an alternative spelling to compare the two. Different letters are underlined. It’s normal to try different spellings while learning English. There’s no score or penalty.</p>
           <p><strong>Moving on</strong></p>
           <p>After the first check on each word, <strong>Next</strong> turns green. Any three-letter attempt counts. She can move on or try again, and the button stays green even if she edits her letters or comes back with <strong>Back</strong>. On the last card, check her attempt to unlock <strong>Finish Lesson</strong>.</p>
-          <p>The lesson uses the letters she types to recognize likely sound matches. It can miss a good attempt. It never listens through the microphone. All audio is included, and her answers stay on this page.</p>
-          <p>Each round picks different words at random. <strong>Start New Lesson</strong> keeps the same length. Use <strong>Back to Main Page</strong> to change it. The last round’s words stay out of the next draw until you reload the page.</p>
+          <p>The lesson uses the letters she chooses to recognize likely sound matches. It can miss a good attempt. It never listens through the microphone. All audio is included, and her answers stay on this page.</p>
+          <p>Each round picks different words at random. <strong>Start New Lesson</strong> keeps the same mode and length. Use <strong>Back to Main Page</strong> to change either one. The last round’s words stay out of the next draw until you reload the page.</p>
           <p><strong><span class="word-count"></span> three-letter English words</strong></p>
         </div>
         <div id="parentTextPortuguese" class="parent-guide-text" lang="pt-BR" hidden>
           <p><strong>Como brincar juntos</strong></p>
-          <p>Escolha <strong>6 words</strong> (6 palavras) ou <strong>12 words</strong> (12 palavras) e toque em <strong>Start Lesson</strong> (começar a aula). Pergunte à sua filha o que ela vê. Ouçam juntos e deixe que ela repita a palavra.</p>
+          <p>Escolha o modo e a quantidade de palavras, <strong>6 words</strong> ou <strong>12 words</strong>. Toque em <strong>Start Lesson</strong> (começar a aula). Pergunte à sua filha o que ela vê. Ouçam juntos e deixe que ela repita a palavra.</p>
+          <p>No <strong>Children Mode</strong> (modo infantil), aparecem nove peças com letras. Toquem em três delas na ordem desejada. Cada letra vai para o primeiro quadrinho vazio. Para trocar só uma letra, toque no quadrinho dela e escolha outra. <strong>Erase</strong> desfaz a última escolha. <strong>Clear</strong> limpa os três quadrinhos.</p>
+          <p>As nove peças incluem as três letras da palavra, três alternativas e três letras sorteadas. Há uma alternativa para cada posição. Em <strong>CAN</strong>, por exemplo, as opções K, E e M permitem experimentar outros sons. Algumas letras formam um único som juntas, como em <strong>BEE</strong>. Nesses casos, as opções também levam em conta a escrita da palavra inteira. As duas peças com E podem ser usadas. As letras ficam no mesmo lugar se ela tentar de novo.</p>
+          <p>No <strong>Keyboard Mode</strong> (modo teclado), ela pode digitar quaisquer três letras. Para trocar uma delas, basta tocar no quadrinho correspondente.</p>
           <p>Toque em <strong>Hear the word</strong> para ouvir a palavra na velocidade normal ou em 🐢 <strong>Hear it slowly</strong> para ouvir a mesma voz cerca de 25% mais devagar. Ela pode ouvir quantas vezes quiser.</p>
           <p>Deixe que ela tente escrever uma letra em cada quadrinho. Quando preencher os três, o botão <strong>Let’s Check!</strong> (vamos conferir) ficará laranja. Toque nele para ouvir a mensagem. Ela pode trocar as letras antes de tocar no botão.</p>
           <p><strong>O que os sons significam</strong></p>
@@ -712,8 +1030,8 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
           <p>Se ela escreveu de outro jeito, toque em <strong>Show book spelling</strong> (mostrar a escrita do livro) para comparar as duas formas. As letras diferentes ficam sublinhadas. É normal experimentar grafias ao aprender inglês. Não há pontuação nem penalidade.</p>
           <p><strong>Como avançar</strong></p>
           <p>Depois de conferir a primeira tentativa de cada palavra, o botão <strong>Next</strong> (próxima) fica verde. Qualquer tentativa com três letras vale. Ela pode avançar ou tentar de novo. O botão continua verde se ela mudar as letras ou voltar com <strong>Back</strong>. Na última palavra, confira a tentativa para liberar <strong>Finish Lesson</strong> (terminar a aula).</p>
-          <p>A atividade usa as letras digitadas para estimar quais sons ela identificou e pode deixar de reconhecer uma boa tentativa. Não usa o microfone. Todos os áudios estão incluídos e as respostas ficam só nesta página.</p>
-          <p>Cada rodada sorteia palavras diferentes. <strong>Start New Lesson</strong> começa outra aula do mesmo tamanho. Use <strong>Back to Main Page</strong> para mudar a quantidade. A próxima rodada não repete as palavras da anterior, a menos que você recarregue a página.</p>
+          <p>A atividade usa as letras escolhidas para estimar quais sons ela identificou e pode deixar de reconhecer uma boa tentativa. Não usa o microfone. Todos os áudios estão incluídos e as respostas ficam só nesta página.</p>
+          <p>Cada rodada sorteia palavras diferentes. <strong>Start New Lesson</strong> mantém o modo e a quantidade de palavras. Use <strong>Back to Main Page</strong> para mudar essas opções. A próxima rodada não repete as palavras da anterior, a menos que você recarregue a página.</p>
           <p><strong><span class="word-count"></span> palavras em inglês com três letras</strong></p>
         </div>
 
@@ -730,8 +1048,11 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
   <section id="lessonScreen" class="screen">
     <h1>Look <span>•</span> Listen <span>•</span> Write</h1>
     <section class="card lesson-card">
+      <div class="round-top">
       <div id="lessonLabel" class="lesson-label" aria-live="polite"></div>
       <div id="progress" class="progress" aria-hidden="true"></div>
+      </div>
+      <div class="clue-area">
       <div id="picture" class="picture" role="img"></div>
       <div class="prompt">What do you see?</div>
       <div class="audio-row" role="group" aria-label="Listen to the word">
@@ -739,12 +1060,38 @@ button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
         <button id="slowBtn" class="slow-btn" type="button"><span class="turtle" aria-hidden="true">🐢</span>Hear it slowly</button>
       </div>
       <div id="notice" class="notice" role="status">Check the volume and tap a listening button.</div>
+      </div>
       <div id="writing">
         <div id="writeTitle" class="write-title">Write one letter in each box.</div>
         <div class="letters" role="group" aria-labelledby="writeTitle">
           <input maxlength="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="First letter">
           <input maxlength="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Second letter">
           <input maxlength="1" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Third letter">
+        </div>
+        <div id="tileInput" hidden>
+          <div class="answer-row">
+            <button id="clearBtn" type="button" class="edit-key" aria-label="Clear all letters" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+              Clear
+            </button>
+            <div id="slots" role="group" aria-label="Your word. Tap a letter to remove it.">
+              <button type="button" class="answer-slot" disabled></button>
+              <button type="button" class="answer-slot" disabled></button>
+              <button type="button" class="answer-slot" disabled></button>
+            </div>
+            <button id="eraseBtn" type="button" class="edit-key" aria-label="Erase last letter" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H21a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8l-6-7zM11 9l6 6m0-6-6 6"/></svg>
+              Erase
+            </button>
+          </div>
+          <div id="slotUpdate" class="sr-only" role="status" aria-atomic="true"></div>
+          <div id="picker">
+            <div id="tilePrompt">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7V3.6a1.8 1.8 0 0 0-3.6 0v9.5l-2.8-2.5a1.8 1.8 0 0 0-2.4 2.5l5.1 7c1 1.5 2.3 1.9 4.9 1.9 3.9 0 6.3-2.5 6.3-6.5v-4.6a1.75 1.75 0 0 0-3.5 0v-1.3a1.7 1.7 0 0 0-3.4 0V7Z" fill="#ffda87"/><path d="M5 3l1.5 1.5M3 7h2m13-3 1.3-1.4"/></svg>
+              <span>Tap the letters!</span>
+            </div>
+            <div id="tileGrid" role="group" aria-labelledby="tilePrompt"></div>
+          </div>
         </div>
         <div id="message" class="message" role="status" aria-live="polite" aria-atomic="true"></div>
         <div id="reveal" class="reveal" aria-live="polite" hidden>
@@ -1207,6 +1554,231 @@ function feedbackFor(target, typed, kind) {
   }
   return kind;
 }
+// Each string contributes one alternative per spelling position. For silent
+// letters, vowel pairs and doubles, the alternatives reflect the whole word.
+const LETTER_CHOICES = {
+  "ANT": "EMD",
+  "APE": "YBI",
+  "ARM": "OLN",
+  "ART": "OLD",
+  "BAG": "PEK",
+  "BAT": "PED",
+  "BED": "PAT",
+  "BEE": "PIA",
+  "BOX": "PAS",
+  "BOY": "PUI",
+  "BUG": "PAK",
+  "BUS": "PAZ",
+  "CAB": "KEP",
+  "CAN": "KEM",
+  "CAP": "KEB",
+  "CAR": "KOL",
+  "CAT": "KED",
+  "COW": "KAU",
+  "CRY": "KLI",
+  "CUP": "KAB",
+  "CUT": "KAD",
+  "DAD": "TEB",
+  "DIG": "TEK",
+  "DOG": "TAK",
+  "DOT": "BAP",
+  "EAR": "IYL",
+  "EAT": "IYD",
+  "EGG": "AKC",
+  "EYE": "AIH",
+  "FLY": "VRI",
+  "FOG": "VAK",
+  "FOX": "VAK",
+  "GEM": "JAN",
+  "HAM": "REN",
+  "HAT": "RED",
+  "HEN": "RAM",
+  "HOP": "RAB",
+  "HOT": "RAD",
+  "HUG": "RAK",
+  "HUT": "RAD",
+  "ICE": "ASY",
+  "ILL": "EUW",
+  "JAM": "GEN",
+  "JAR": "GOL",
+  "JOY": "GUI",
+  "KEY": "CIA",
+  "KID": "CET",
+  "LEG": "RAK",
+  "LIP": "REB",
+  "LOG": "RAK",
+  "MAD": "NET",
+  "MAN": "BED",
+  "MAP": "NEB",
+  "MOM": "NAB",
+  "MOP": "NAB",
+  "MUD": "NAT",
+  "MUG": "NAK",
+  "NET": "MAD",
+  "NUT": "MAD",
+  "OAK": "UEC",
+  "ONE": "WMU",
+  "OWL": "AUR",
+  "PAN": "BEM",
+  "PAW": "BOU",
+  "PEA": "BIY",
+  "PEN": "BAM",
+  "PET": "BAD",
+  "PIE": "BAY",
+  "PIG": "BEK",
+  "PIN": "BEM",
+  "POT": "BAD",
+  "RAM": "LEN",
+  "RAT": "LED",
+  "RED": "LAT",
+  "ROD": "LAT",
+  "ROW": "LEU",
+  "RUN": "LAM",
+  "SAD": "ZET",
+  "SAW": "ZOU",
+  "SEA": "CIY",
+  "SIT": "ZED",
+  "SIX": "ZEK",
+  "SKY": "ZCI",
+  "SUN": "ZOM",
+  "TAP": "DEB",
+  "TEA": "DIY",
+  "TEN": "DAM",
+  "TIE": "DAY",
+  "TOE": "DUW",
+  "TOY": "DUI",
+  "TWO": "DUE",
+  "VAN": "FEM",
+  "WEB": "UAP",
+  "WET": "UAD",
+  "WIN": "UEM",
+  "YAM": "IEN",
+  "YES": "IAZ",
+  "ZIP": "SEB",
+  "ZOO": "SUE"
+};
+const TAP_SOUND = "SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/+2jAAAAAAAAAAAAAAAAAAAAAAABJbmZvAAAADwAAAAUAAAhwAFVVVVVVVVVVVVVVVVVVVVVVVVWAgICAgICAgICAgICAgICAgICAgKqqqqqqqqqqqqqqqqqqqqqqqqqq1dXV1dXV1dXV1dXV1dXV1dXV1dX//////////////////////////wAAAABMYXZjNjEuMTkAAAAAAAAAAAAAAAAkBiAAAAAAAAAIcFRilmMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+2jEAAASYJkcNbyAGrsXowM9YAACDAQMwcLMTGTIScy0vMtJzGQMcCDGhwz1LNjfzma07m9O1ozh2Uz8XIQoyImP/k9Zw6cwGjq2Pzw+MDgMUxNBg2ljQKMYIBAFxEwHsYGWkQAMEkrD13rvYmztiDOHIch/H8fx/Ich+NxuNxuN09PTyykpKSkpKSksU9PT5h4eGAAAAAAeHh4eGAAAI////8AAHftUpgDBbqSMCYCtNEEguGRmQwaM0VJlLA0Gc5fwYxo05uHpgm4aUQYo4fRmAiSGCEBmZBAA4OCXAwWidA5hqZAwjGxA1uJAAxADeA4nETAy/EFAqBoDBqDADAIEUfABIMwMMQGg2YAwM4GNIEgGI4R4GBwB4BwCQMsY4gMGoSBSxaAKSYA4DoaCfH0ILDuOkVNP/2SOpTJH//5ikkZIomINHv+sFREFQVEQV//grYuxCwACuAwBkBYMB7AYAMAvmBn/+2jECIPUJFz2Hf+ACkEKncG/+KhBAJhlgg+YkcRrmGAAvxj6A66fYATcmeekSBh6IAUYNIDxmDjAl5gEQFkYLKCfGCPgaBgEYIIYSKKlGImraBmFRUiY2UJEmFZAmpgFwCUYEGBFGAzgHhgDwBmYBUAImAHAGIYA4GAWgtpiXIYKYwsHrmE1AzZgjwHeYEqBNGBEgOhgL4CQYAqABPc+ru3qazKDgUSIh5FHn4Dcp8J0YQIDDmLhi5Rj9oiIYtSy4H7Ok2plgI0AYUgFimCegwRgVgEyYLKDOGBEAR5gLIDkYDaBOGAtBA5oZ6WaY6MCnGRqCgYbAFpgzgHCQLoGATJQDSEBYQgVmAwDYYkarJv8FFmOoGuYEoJgVAXEgCw4CEwDwCpE1G07////////+7/d//1KRDMFBYxKNTJBcM/qE3JLDB6QpUxvwUdMU0AeTH31Wk/AF2OMT/EqTB5AcYwOEDfMBOD/+2jEGQPS9FDmDn/FQkqKW4G/+KgUjBWgU8wggC2FgdMwC8F6MGrLQzGbkDgwIULzMKYRowTQkTAoBSMBcDEwDgIDAGAWMA8CMwFgUDBHEREVNJpzEMmBkEQYD4GpgIALGAMAAGAHoWILGP+v////X////q///////1GFgRiwCZSBGiCJu5oe1MmDkg8xicgnSZ5sNFmQyerZwAB3IZFsJgmGGhLhg0QMGYHyCxGAVgSZgXQM6YDaBwGDVgdRivg/2c9AZcmKeAgBjmgcmHMAkYQ4CJgoANGBOBGMgOmAaAUBgfTCzBOOAoXIyNQzTCkAiMD8AswFgCAIAIXvVscuz//////b//+R/2f/+2owYCYYCsoB4xDFUxiNwRoWY9QIffr+ZPsBZGEzZHp+lg5yZH8DTGYSKSYPgH5glgzGDyNYZLYHxigAXmEQOKYiHZx03W8mdWHoYIwTZgABHGBECCYCoBhIAKH/+2jELQPX9IzYDv/GQu+UWgHP9KhQCTAGA0CwLpgDiFG/ClYYTwpRgSAkgUAAwAwAQcAGvx1nVn5RYr269upY3b1SbpMafKkxp8ql+k5X7U4Hw+IBOIBIJxAAwIBAGBAGPUNHOOHzh8iw+ca1lSKC6FL76t+M//9f/GBcXGUwwGCUwsmTNjoOrpMwdAFqMTTDVDDBBjo0KBntNg2OKTC9AswwIUGBMA0BGDAVQPMwIgFiMJFBcjA6AREwUQIVMGZGcjJfSUoxisH4NHDZEAQmJQLGLYNF3TBsMAAI5gMLRgqop1NoJ10uJg8JAcGzHi6yRYkAKXzbODBztRt3pW7tBD0dis1FpVPSm9Tdx13LfMu44Wrtq7ZuWrtmtaBoNB1vCQVCoSCoSCg8Z9JMkRJEbf1vGDxg6gAJkAE34AmSrARnGBFg47AQdAKgyLYxD8GwjD+TbXDnswNwB2I1As2jszc4LUTDRDL/+2jEGIPP1HKHDGmHQAAANIAAAAQnzLDAErCDAcDCuJQLgOgkDoWB2VziFpKmLpSL5TQk7DbDbEMMEIqKiosLCwsLirFiosHosLioqZ+vAojf/i3//t/lRX//8Y3+LfqQEm1MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
+const ALPHABET = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+function buildBoard(word) {
+  const required = Array.from(word);
+  const options = Array.from(LETTER_CHOICES[word]);
+  const pool = ALPHABET.filter(letter => !required.includes(letter) && !options.includes(letter));
+  const random = shuffle(pool).slice(0,3);
+  return shuffle(required.concat(options, random));
+}
+
+let childrenMode = false;
+const tileGrid = document.getElementById("tileGrid");
+const tiles = Array.from({length:9}, (_,i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "tile-key";
+  button.style.setProperty("--tile-i",i);
+  button.addEventListener("click", () => placeTile(i));
+  tileGrid.appendChild(button);
+  return button;
+});
+const slotButtons = Array.from(document.querySelectorAll(".answer-slot"));
+const eraseBtn = document.getElementById("eraseBtn");
+const clearBtn = document.getElementById("clearBtn");
+const slotUpdate = document.getElementById("slotUpdate");
+const tilePromptText = document.querySelector("#tilePrompt span");
+
+function setInputMode() {
+  childrenMode = document.querySelector('input[name="mode"]:checked').value === "children";
+  lessonScreen.classList.toggle("children",childrenMode);
+  document.querySelector(".wrap").classList.toggle("tile-lesson",childrenMode);
+  document.getElementById("tileInput").hidden = !childrenMode;
+  document.getElementById("writeTitle").hidden = childrenMode;
+  document.querySelector(".letters").hidden = childrenMode;
+  inputs.forEach(field => {
+    field.disabled = childrenMode;
+    field.inputMode = childrenMode ? "none" : "text";
+  });
+}
+
+function paintTiles(state) {
+  if (!childrenMode) return;
+  const full = !state.slots.includes(null);
+  tileGrid.classList.toggle("full",full);
+  document.getElementById("picker").hidden = !!state.kind;
+  tilePromptText.textContent = full ? "Tap a box to change it." : "Tap the letters!";
+  tiles.forEach((button,i) => {
+    const used = state.slots.includes(i);
+    const letter = state.board[i];
+    if (button.textContent !== letter) button.textContent = letter;
+    button.classList.toggle("used",used);
+    button.disabled = full || used;
+    button.setAttribute("aria-label",used ? letter + ", selected" : letter);
+  });
+  const firstEmpty = state.slots.indexOf(null);
+  slotButtons.forEach((button,i) => {
+    const letter = state.letters[i];
+    button.textContent = letter;
+    button.disabled = !letter;
+    button.classList.toggle("open",i===firstEmpty);
+    button.setAttribute("aria-label",letter ? "Remove " + letter + " from box " + (i+1) : "Empty box " + (i+1));
+  });
+  slotUpdate.textContent = state.letters.map(x => x||"blank").join(", ");
+  eraseBtn.disabled = clearBtn.disabled = !state.order.length;
+}
+
+function flyLetter(button,slot,letter) {
+  if (!slot.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const a = button.getBoundingClientRect(), b = slot.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const mark = document.createElement("span");
+  mark.className = "moving-letter";
+  mark.textContent = letter;
+  mark.setAttribute("aria-hidden","true");
+  mark.style.left = (a.left+a.width/2)+"px";
+  mark.style.top = (a.top+a.height/2)+"px";
+  const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+  const midX=dx*.5 + Math.sign(dx)*8;
+  document.body.append(mark);
+  const animation = mark.animate([
+    {transform:"translate(-50%,-50%) scale(.94)",opacity:1},
+    {transform:"translate(-50%,-50%) translate("+midX+"px,"+(dy*.55-13)+"px) scale(1.12)",opacity:1,offset:.49},
+    {transform:"translate(-50%,-50%) translate("+dx+"px,"+dy+"px) scale(.95)",opacity:0}
+  ],{duration:250,easing:"ease-out"});
+  animation.onfinish = animation.oncancel = () => mark.remove();
+}
+function placeTile(id) {
+  if (!childrenMode || !lessonScreen.classList.contains("active")) return;
+  const state=attempts[index], slot=state.slots.indexOf(null);
+  if (slot < 0 || state.slots.includes(id) || state.kind) return;
+  // Store the exact tile index so either E in BEE can be returned independently.
+  state.slots[slot]=id;
+  state.order.push(slot);
+  state.letters[slot]=state.board[id];
+  if (audio.paused || audio.ended || currentClip==="tap") playClip("tap",TAP_SOUND,1);
+  edited();
+  flyLetter(tiles[id],slotButtons[slot],state.board[id]);
+}
+
+function releaseTile(slot) {
+  const state=attempts[index];
+  if (!childrenMode || !state || state.slots[slot]==null) return;
+  state.slots[slot]=null;
+  state.letters[slot]="";
+  state.order=state.order.filter(n=>n!==slot);
+  edited();
+}
+function clearTiles() {
+  const state=attempts[index];
+  if (!childrenMode || !state) return;
+  state.slots.fill(null);
+  state.order=[];
+  state.letters.fill("");
+  edited();
+}
+slotButtons.forEach((button,i) => button.addEventListener("click",() => releaseTile(i)));
+eraseBtn.addEventListener("click",() => {
+  const state=attempts[index];
+  if (childrenMode && state && state.order.length) releaseTile(state.order[state.order.length-1]);
+});
+clearBtn.addEventListener("click",clearTiles);
+
 function chooseLessonWords() {
   const size = document.querySelector('input[name="length"]:checked').value === "12" ? 12 : 6;
   const available = WORD_BANK.filter(item => !previousLessonWords.has(item.word));
@@ -1215,13 +1787,18 @@ function chooseLessonWords() {
 }
 function startLesson() {
   stopAudio();
+  setInputMode();
   chooseLessonWords();
   index = 0;
-  attempts = WORDS.map(() => ({ letters:["","",""], hasChecked:false, kind:"", response:"", revealed:false }));
+  attempts = WORDS.map(item => ({
+    letters:["","",""], hasChecked:false, kind:"", response:"", revealed:false,
+    board:childrenMode ? buildBoard(item.word) : null, slots:[null,null,null], order:[]
+  }));
   showScreen(lessonScreen);
   render();
 }
 function collectAttempt() {
+  if (childrenMode) return attempts[index].letters.join("");
   return inputs.map(input => input.value.toUpperCase()).join("");
 }
 function renderProgress() {
@@ -1264,6 +1841,7 @@ function compareLetters() {
   revealBtn.hidden = true;
 }
 function readyToCheck() {
+  if (childrenMode) return attempts[index].slots.every(id => id !== null);
   return inputs.every(input => /^[A-Z]$/.test(input.value));
 }
 function updateActions(state) {
@@ -1283,6 +1861,7 @@ function displayFeedback() {
   attempt.textContent = "";
   bookWord.textContent = "";
   updateActions(state);
+  paintTiles(state);
   retryBtn.hidden = !canRetry;
   revealBtn.hidden = !canRetry;
   revealBtn.disabled = !canRetry;
@@ -1309,7 +1888,14 @@ function render() {
   picture.appendChild(clueFor(item));
   picture.setAttribute("aria-label", item.word.toLowerCase() + " picture");
   counter.textContent = (index+1) + " / " + WORDS.length;
-  inputs.forEach((input,i) => {input.value = attempts[index].letters[i];});
+  inputs.forEach((input,i) => {input.value = childrenMode ? "" : attempts[index].letters[i];});
+  if (childrenMode) {
+    tileGrid.classList.remove("invite");
+    if (!attempts[index].hasChecked && !attempts[index].order.length) {
+      void tileGrid.offsetWidth;
+      tileGrid.classList.add("invite");
+    }
+  }
   displayFeedback();
   document.getElementById("prevBtn").disabled = index === 0;
   nextBtn.textContent = index === WORDS.length - 1 ? "Finish Lesson →" : "Next →";
@@ -1318,13 +1904,13 @@ function render() {
 function edited() {
   const state = attempts[index];
   if (state.kind) stopAudio();
-  state.letters = inputs.map(input => input.value);
+  if (!childrenMode) state.letters = inputs.map(input => input.value);
   state.kind = "";
   state.response = "";
   state.revealed = false;
   displayFeedback();
   renderProgress();
-  if (!doneBtn.disabled) {
+  if (!childrenMode && !doneBtn.disabled) {
     // Leave the keyboard available for corrections, and show the check action.
     requestAnimationFrame(() => {
       if (doneBtn.disabled || doneBtn.hidden || !lessonScreen.classList.contains("active")) return;
@@ -1400,6 +1986,7 @@ revealBtn.addEventListener("click", () => {
 });
 retryBtn.addEventListener("click", () => {
   stopAudio();
+  if (childrenMode) { clearTiles(); return; }
   inputs.forEach(input => {input.value = "";});
   edited();
   focusBox(0);
@@ -1424,6 +2011,7 @@ function finishLesson() {
   summary.textContent = "";
   WORDS.forEach(item => summary.appendChild(wordEntry(item, "word-chip")));
   document.querySelector(".finish-text").textContent = "You finished all " + WORDS.length + " words.";
+  document.querySelector(".wrap").classList.remove("tile-lesson");
   showScreen(finishScreen);
 }
 document.getElementById("startBtn").addEventListener("click", startLesson);
@@ -1431,6 +2019,7 @@ document.getElementById("newLessonBtn").addEventListener("click", startLesson);
 document.getElementById("homeBtn").addEventListener("click", () => {
   stopAudio();
   document.getElementById("parentGuide").open = false;
+  document.querySelector(".wrap").classList.remove("tile-lesson");
   showScreen(homeScreen);
 });
 
@@ -1447,8 +2036,8 @@ function showCredits(pt) {
     ? "Gravações em inglês americano do Wikimedia Commons. Ajustamos o volume, filtramos ruídos graves, acrescentamos pausas curtas e convertemos os arquivos para MP3. Criamos também uma versão mais lenta de cada palavra, preservando o tom da voz. As gravações adaptadas mantêm as licenças indicadas. Toque na palavra para abrir a fonte."
     : "American English recordings from Wikimedia Commons. We adjusted volume, filtered low-frequency noise, added short pauses and converted the clips to MP3. We also created a slower version of each word using pitch-preserving time stretching. Adapted clips retain the licenses shown. Select a word to open its source.";
   document.getElementById("creditText").textContent += pt
-    ? " Criamos os efeitos sonoros para esta aula. As mensagens de incentivo em inglês foram geradas com a voz af_heart do Kokoro-82M."
-    : " We created the sound effects for this lesson. The spoken encouragement uses the af_heart voice from Kokoro-82M.";
+    ? " Criamos os efeitos sonoros desta aula, inclusive o som suave das peças. As mensagens de incentivo em inglês foram geradas com a voz af_heart do Kokoro-82M."
+    : " We created the sound effects, including the soft tile tap, for this lesson. The spoken encouragement uses the af_heart voice from Kokoro-82M.";
   const sources = document.getElementById("sources");
   sources.textContent = "";
   function link(label, url) {
