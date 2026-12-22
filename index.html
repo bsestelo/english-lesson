@@ -1657,7 +1657,6 @@ const LETTER_CHOICES = {
   "ZIP": "SEB",
   "ZOO": "SUE"
 };
-const TAP_SOUND = "SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/+2jAAAAAAAAAAAAAAAAAAAAAAABJbmZvAAAADwAAAAUAAAhwAFVVVVVVVVVVVVVVVVVVVVVVVVWAgICAgICAgICAgICAgICAgICAgKqqqqqqqqqqqqqqqqqqqqqqqqqq1dXV1dXV1dXV1dXV1dXV1dXV1dX//////////////////////////wAAAABMYXZjNjEuMTkAAAAAAAAAAAAAAAAkBiAAAAAAAAAIcFRilmMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+2jEAAASYJkcNbyAGrsXowM9YAACDAQMwcLMTGTIScy0vMtJzGQMcCDGhwz1LNjfzma07m9O1ozh2Uz8XIQoyImP/k9Zw6cwGjq2Pzw+MDgMUxNBg2ljQKMYIBAFxEwHsYGWkQAMEkrD13rvYmztiDOHIch/H8fx/Ich+NxuNxuN09PTyykpKSkpKSksU9PT5h4eGAAAAAAeHh4eGAAAI////8AAHftUpgDBbqSMCYCtNEEguGRmQwaM0VJlLA0Gc5fwYxo05uHpgm4aUQYo4fRmAiSGCEBmZBAA4OCXAwWidA5hqZAwjGxA1uJAAxADeA4nETAy/EFAqBoDBqDADAIEUfABIMwMMQGg2YAwM4GNIEgGI4R4GBwB4BwCQMsY4gMGoSBSxaAKSYA4DoaCfH0ILDuOkVNP/2SOpTJH//5ikkZIomINHv+sFREFQVEQV//grYuxCwACuAwBkBYMB7AYAMAvmBn/+2jECIPUJFz2Hf+ACkEKncG/+KhBAJhlgg+YkcRrmGAAvxj6A66fYATcmeekSBh6IAUYNIDxmDjAl5gEQFkYLKCfGCPgaBgEYIIYSKKlGImraBmFRUiY2UJEmFZAmpgFwCUYEGBFGAzgHhgDwBmYBUAImAHAGIYA4GAWgtpiXIYKYwsHrmE1AzZgjwHeYEqBNGBEgOhgL4CQYAqABPc+ru3qazKDgUSIh5FHn4Dcp8J0YQIDDmLhi5Rj9oiIYtSy4H7Ok2plgI0AYUgFimCegwRgVgEyYLKDOGBEAR5gLIDkYDaBOGAtBA5oZ6WaY6MCnGRqCgYbAFpgzgHCQLoGATJQDSEBYQgVmAwDYYkarJv8FFmOoGuYEoJgVAXEgCw4CEwDwCpE1G07////////+7/d//1KRDMFBYxKNTJBcM/qE3JLDB6QpUxvwUdMU0AeTH31Wk/AF2OMT/EqTB5AcYwOEDfMBOD/+2jEGQPS9FDmDn/FQkqKW4G/+KgUjBWgU8wggC2FgdMwC8F6MGrLQzGbkDgwIULzMKYRowTQkTAoBSMBcDEwDgIDAGAWMA8CMwFgUDBHEREVNJpzEMmBkEQYD4GpgIALGAMAAGAHoWILGP+v////X////q///////1GFgRiwCZSBGiCJu5oe1MmDkg8xicgnSZ5sNFmQyerZwAB3IZFsJgmGGhLhg0QMGYHyCxGAVgSZgXQM6YDaBwGDVgdRivg/2c9AZcmKeAgBjmgcmHMAkYQ4CJgoANGBOBGMgOmAaAUBgfTCzBOOAoXIyNQzTCkAiMD8AswFgCAIAIXvVscuz//////b//+R/2f/+2owYCYYCsoB4xDFUxiNwRoWY9QIffr+ZPsBZGEzZHp+lg5yZH8DTGYSKSYPgH5glgzGDyNYZLYHxigAXmEQOKYiHZx03W8mdWHoYIwTZgABHGBECCYCoBhIAKH/+2jELQPX9IzYDv/GQu+UWgHP9KhQCTAGA0CwLpgDiFG/ClYYTwpRgSAkgUAAwAwAQcAGvx1nVn5RYr269upY3b1SbpMafKkxp8ql+k5X7U4Hw+IBOIBIJxAAwIBAGBAGPUNHOOHzh8iw+ca1lSKC6FL76t+M//9f/GBcXGUwwGCUwsmTNjoOrpMwdAFqMTTDVDDBBjo0KBntNg2OKTC9AswwIUGBMA0BGDAVQPMwIgFiMJFBcjA6AREwUQIVMGZGcjJfSUoxisH4NHDZEAQmJQLGLYNF3TBsMAAI5gMLRgqop1NoJ10uJg8JAcGzHi6yRYkAKXzbODBztRt3pW7tBD0dis1FpVPSm9Tdx13LfMu44Wrtq7ZuWrtmtaBoNB1vCQVCoSCoSCg8Z9JMkRJEbf1vGDxg6gAJkAE34AmSrARnGBFg47AQdAKgyLYxD8GwjD+TbXDnswNwB2I1As2jszc4LUTDRDL/+2jEGIPP1HKHDGmHQAAANIAAAAQnzLDAErCDAcDCuJQLgOgkDoWB2VziFpKmLpSL5TQk7DbDbEMMEIqKiosLCwsLirFiosHosLioqZ+vAojf/i3//t/lRX//8Y3+LfqQEm1MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
 const ALPHABET = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 function buildBoard(word) {
   const required = Array.from(word);
@@ -1751,7 +1750,6 @@ function placeTile(id) {
   state.slots[slot]=id;
   state.order.push(slot);
   state.letters[slot]=state.board[id];
-  if (audio.paused || audio.ended || currentClip==="tap") playClip("tap",TAP_SOUND,1);
   edited();
   flyLetter(tiles[id],slotButtons[slot],state.board[id]);
 }
@@ -2036,8 +2034,8 @@ function showCredits(pt) {
     ? "Gravações em inglês americano do Wikimedia Commons. Ajustamos o volume, filtramos ruídos graves, acrescentamos pausas curtas e convertemos os arquivos para MP3. Criamos também uma versão mais lenta de cada palavra, preservando o tom da voz. As gravações adaptadas mantêm as licenças indicadas. Toque na palavra para abrir a fonte."
     : "American English recordings from Wikimedia Commons. We adjusted volume, filtered low-frequency noise, added short pauses and converted the clips to MP3. We also created a slower version of each word using pitch-preserving time stretching. Adapted clips retain the licenses shown. Select a word to open its source.";
   document.getElementById("creditText").textContent += pt
-    ? " Criamos os efeitos sonoros desta aula, inclusive o som suave das peças. As mensagens de incentivo em inglês foram geradas com a voz af_heart do Kokoro-82M."
-    : " We created the sound effects, including the soft tile tap, for this lesson. The spoken encouragement uses the af_heart voice from Kokoro-82M.";
+    ? " Criamos os sons de incentivo para esta aula. As mensagens de incentivo em inglês foram geradas com a voz af_heart do Kokoro-82M."
+    : " We created the feedback sounds for this lesson. The spoken encouragement uses the af_heart voice from Kokoro-82M.";
   const sources = document.getElementById("sources");
   sources.textContent = "";
   function link(label, url) {

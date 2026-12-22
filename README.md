@@ -1,4 +1,4 @@
-# Look • Listen • Write | Version 4.0
+# Look • Listen • Write | Version 4.0 — Silent Letter Edition
 
 Play a listening and spelling game with 99 three-letter English words. Use **Children Mode** to build a word by tapping letters, or **Keyboard Mode** to type it.
 
@@ -34,13 +34,13 @@ The app compares the chosen letters with individually reviewed examples and spel
 
 ## Files
 
-- `index.html` includes the complete lesson, picture clues, 198 whole-word clips, seven feedback clips and a soft tile sound.
+- `index.html` includes the complete lesson, picture clues, 198 whole-word clips and seven feedback clips.
 - `README.md` includes these instructions and the recording credits.
 - `.github/workflows/pages.yml` publishes the [official lesson](https://github.com/bsestelo/english-lesson) to GitHub Pages when changes reach the main branch.
 
 ## Audio and pictures
 
-The feedback cues and the tile sound were created for this lesson. A tile tap plays only when it won’t interrupt a spoken recording. The spoken encouragement was generated offline using the American English af_heart voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0. Each cue and its message share one MP3. Switching clips or changing cards stops the previous audio.
+Tapping a letter is silent. The feedback sounds play when you check an answer. The spoken encouragement was generated offline using the American English af_heart voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0. Each cue and its message share one MP3. Switching clips or changing cards stops the previous audio.
 
 The pictures use the device's emoji and 16 original illustrations. American English recordings from Wikimedia Commons were converted to MP3 with adjusted levels, a low-frequency filter and short silence at the edges. Normal playback uses the original lesson clips at 92% of the source speed. The turtle plays separate versions prepared at 69% of source speed using pitch-preserving time stretching. This makes the spoken words 25% slower than normal lesson playback. Both versions retain the licenses below. Open **Parent guide → Recording credits** for individual sources.
 
